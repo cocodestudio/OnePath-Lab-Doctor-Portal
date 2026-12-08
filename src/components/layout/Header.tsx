@@ -27,7 +27,10 @@ interface HeaderProps {
 }
 
 export function Header({ onOpenMobile }: HeaderProps) {
-  const { token, doctor, logout } = useAuth();
+  const { token, doctor, lab, logout } = useAuth();
+  const isWhiteLabelled = Boolean(lab?.white_label?.enabled);
+  const brandName = (isWhiteLabelled && (lab?.white_label?.brand_name || lab?.name)) || "OnePath Lab";
+  const brandLogo = (isWhiteLabelled && (lab?.white_label?.brand_logo_url || lab?.logo_url)) || "/onepath-logo.png";
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<ReferredPatient[]>([]);
@@ -125,16 +128,20 @@ export function Header({ onOpenMobile }: HeaderProps) {
           <Link
             href="/dashboard"
             className="lg:hidden flex items-center shrink-0 mr-1"
-            title="OnePath Lab Doctor Portal"
+            title={`${brandName} Doctor Portal`}
           >
             <div className="w-8 h-8 rounded-xl bg-white border border-slate-200/90 p-1 flex items-center justify-center shrink-0 shadow-2xs">
-              <Image
-                src="/onepath-logo.png"
-                alt="OnePath Lab"
-                width={24}
-                height={24}
-                className="object-contain w-6 h-6"
-              />
+              {isWhiteLabelled && brandLogo !== "/onepath-logo.png" ? (
+                <img src={brandLogo} alt={brandName} className="object-contain w-6 h-6 rounded" />
+              ) : (
+                <Image
+                  src="/onepath-logo.png"
+                  alt={brandName}
+                  width={24}
+                  height={24}
+                  className="object-contain w-6 h-6"
+                />
+              )}
             </div>
           </Link>
 

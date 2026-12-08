@@ -14,8 +14,11 @@ interface PortalLayoutProps {
 export function PortalLayout({ children }: PortalLayoutProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { token, isLoading } = useAuth();
+  const { token, lab, isLoading } = useAuth();
   const router = useRouter();
+  const portalFooterName = lab?.white_label?.enabled
+    ? `${lab?.white_label?.brand_name || lab?.name || "Clinical"} Doctor Referral Portal`
+    : "OnePath Lab Doctor Referral Portal";
 
   useEffect(() => {
     if (!isLoading && !token) {
@@ -59,7 +62,7 @@ export function PortalLayout({ children }: PortalLayoutProps) {
           <footer className="py-4 px-6 border-t border-slate-200/80 bg-white text-center text-xs text-slate-500 shrink-0">
             <div className="flex items-center justify-between w-full flex-wrap gap-2.5">
               <span className="font-medium text-slate-600">
-                OnePath Lab Doctor Referral Portal
+                {portalFooterName}
               </span>
               <span className="text-slate-500">
                 Developed and design by{" "}

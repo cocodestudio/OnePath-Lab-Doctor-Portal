@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { useAuth } from "../../lib/auth-context";
 import {
   LayoutDashboard,
   FileText,
@@ -63,6 +64,16 @@ export function Sidebar({
   onCloseMobile,
 }: SidebarProps) {
   const pathname = usePathname();
+  const { lab } = useAuth();
+  const isWhiteLabelled = Boolean(lab?.white_label?.enabled);
+  const brandName = (isWhiteLabelled && (lab?.white_label?.brand_name || lab?.name)) || "OnePath Lab";
+  const brandLogo = (isWhiteLabelled && (lab?.white_label?.brand_logo_url || lab?.logo_url)) || "/onepath-logo.png";
+
+  useEffect(() => {
+    if (typeof document !== "undefined" && isWhiteLabelled && brandName) {
+      document.title = `${brandName} - Doctor Referral Portal`;
+    }
+  }, [isWhiteLabelled, brandName]);
 
   // Keyboard shortcut Ctrl+B or Cmd+B to toggle sidebar collapse
   useEffect(() => {
@@ -104,23 +115,35 @@ export function Sidebar({
             className={`flex items-center ${collapsed ? "justify-center" : "gap-3"} overflow-hidden group`}
           >
             <div className="w-10 h-10 rounded-2xl bg-white border border-slate-200/90 p-1 flex items-center justify-center shrink-0 shadow-2xs group-hover:border-emerald-300 transition-all">
-              <Image
-                src="/onepath-logo.png"
-                alt="OnePath Lab"
-                width={28}
-                height={28}
-                className="object-contain w-7 h-7"
-              />
+              {isWhiteLabelled && brandLogo !== "/onepath-logo.png" ? (
+                <img src={brandLogo} alt={brandName} className="object-contain w-7 h-7 rounded" />
+              ) : (
+                <Image
+                  src="/onepath-logo.png"
+                  alt={brandName}
+                  width={28}
+                  height={28}
+                  className="object-contain w-7 h-7"
+                />
+              )}
             </div>
             {!collapsed && (
               <div className="flex flex-col min-w-0 leading-tight">
-                <div className="flex items-center">
-                  <span className="font-extrabold text-[16px] text-slate-900 tracking-tight">
-                    OnePath
-                  </span>
-                  <span className="font-bold text-[16px] text-emerald-700 ml-1 tracking-tight">
-                    Lab
-                  </span>
+                <div className="flex items-center min-w-0">
+                  {isWhiteLabelled ? (
+                    <span className="font-extrabold text-[15px] text-slate-900 tracking-tight truncate" title={brandName}>
+                      {brandName}
+                    </span>
+                  ) : (
+                    <>
+                      <span className="font-extrabold text-[16px] text-slate-900 tracking-tight">
+                        OnePath
+                      </span>
+                      <span className="font-bold text-[16px] text-emerald-700 ml-1 tracking-tight">
+                        Lab
+                      </span>
+                    </>
+                  )}
                 </div>
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                   Doctor Referral Portal

@@ -299,7 +299,9 @@ export function ReportPreviewModal({ reportId, onClose }: ReportPreviewModalProp
               <div className="border-t-2 border-slate-200 pt-4 mt-8">
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <div className="space-y-0.5">
-                    <p className="font-semibold text-slate-700">OnePath Laboratory Information System</p>
+                    <p className="font-semibold text-slate-700">
+                      {lab?.white_label?.enabled ? (lab.white_label.brand_name || lab.name) : "OnePath Laboratory Information System"}
+                    </p>
                     <p className="text-[10px] text-slate-400">Authentic Diagnostic Medical Record • Digitally Signed</p>
                   </div>
                   <div className="text-right">

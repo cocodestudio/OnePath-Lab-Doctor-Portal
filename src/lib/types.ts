@@ -23,6 +23,12 @@ export interface Lab {
   tagline?: string | null;
   license_number?: string | null;
   gstin?: string | null;
+  white_label?: {
+    enabled?: boolean;
+    brand_name?: string | null;
+    brand_logo_url?: string | null;
+    expires_at?: string | null;
+  } | null;
   report_settings?: any;
   print_header_height?: number | string | null;
   print_footer_height?: number | string | null;
