@@ -3,29 +3,19 @@
 import React, { useState, useEffect, useRef, useMemo, Suspense } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  User,
-  Phone,
-  Mail,
-  MapPin,
-  Calendar,
-  FileText,
-  Download,
-  CheckCircle2,
-  Clock,
-  CreditCard,
-  AlertCircle,
-  Stethoscope,
-  ExternalLink,
-  Barcode,
-  Share2,
-  RefreshCw,
-  Eye,
-  ShieldCheck,
-  Receipt,
-  UserCheck,
-} from "lucide-react";
+import ArrowLeft from "@icons-d2/react/icons/arrow-left-linear";
+import User from "@icons-d2/react/icons/user-linear";
+import Phone from "@icons-d2/react/icons/phone-linear";
+import Calendar from "@icons-d2/react/icons/calendar-linear";
+import FileText from "@icons-d2/react/icons/file-text-linear";
+import Download from "@icons-d2/react/icons/download-linear";
+import CheckCircle2 from "@icons-d2/react/icons/check-circle-linear";
+import Clock from "@icons-d2/react/icons/clock-circle-linear";
+import AlertCircle from "@icons-d2/react/icons/danger-circle-linear";
+import Stethoscope from "@icons-d2/react/icons/stethoscope-linear";
+import Barcode from "@icons-d2/react/icons/barcode-linear";
+import RefreshCw from "@icons-d2/react/icons/refresh-linear";
+import Receipt from "@icons-d2/react/icons/bill-list-linear";
 import { useAuth } from "../../../lib/auth-context";
 import {
   fetchDoctorPatientDetails,
@@ -244,18 +234,18 @@ function PatientHistoryContent() {
         </div>
 
         {loading ? (
-          <div className="space-y-6 animate-pulse">
-            <div className="h-40 rounded-2xl bg-white border border-slate-200/90 p-6 flex items-center gap-5">
-              <div className="w-20 h-20 rounded-2xl bg-slate-100" />
+          <div className="space-y-6">
+            <div className="h-40 rounded-[8px] bg-white border border-[#e5e8e6] p-6 flex items-center gap-5">
+              <div className="w-20 h-20 rounded-[8px] shimmer-box" />
               <div className="space-y-3 flex-1">
-                <div className="h-6 w-48 bg-slate-100 rounded" />
-                <div className="h-4 w-32 bg-slate-100 rounded" />
-                <div className="h-4 w-64 bg-slate-100 rounded" />
+                <div className="h-6 w-48 shimmer-box rounded" />
+                <div className="h-4 w-32 shimmer-box rounded" />
+                <div className="h-4 w-64 shimmer-box rounded" />
               </div>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="h-64 rounded-2xl bg-white border border-slate-200/90 p-6" />
-              <div className="lg:col-span-2 h-64 rounded-2xl bg-white border border-slate-200/90 p-6" />
+              <div className="h-64 rounded-[8px] bg-white border border-[#e5e8e6] p-6" />
+              <div className="lg:col-span-2 h-64 rounded-[8px] bg-white border border-[#e5e8e6] p-6" />
             </div>
           </div>
         ) : !patient ? (
@@ -476,7 +466,7 @@ function PatientHistoryContent() {
                                     ? "warning"
                                     : "destructive"
                                 }
-                                className="text-[10px]"
+                                className="text-[11px]"
                               >
                                 {b.payment_status}
                               </Badge>
@@ -556,7 +546,7 @@ function PatientHistoryContent() {
                                       : "General Diagnostic Panel"}
                                   </div>
                                   {rep.total_tests && rep.total_tests > 1 && (
-                                    <div className="text-[10px] text-slate-400 mt-0.5 font-semibold">
+                                    <div className="text-[11px] text-[#52635d] mt-0.5 font-semibold">
                                       {rep.total_tests} Tests Included
                                     </div>
                                   )}
@@ -584,11 +574,11 @@ function PatientHistoryContent() {
                                     disabled={isDownloading}
                                     className="gap-1.5 shadow-2xs text-xs font-semibold"
                                   >
-                                    <Download
-                                      className={`w-3.5 h-3.5 ${
-                                        isDownloading ? "animate-bounce" : ""
-                                      }`}
-                                    />
+                                    {isDownloading ? (
+                                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                                    ) : (
+                                      <Download className="w-3.5 h-3.5" />
+                                    )}
                                     <span>
                                       {isDownloading
                                         ? downloadStatus || "Generating..."
@@ -642,7 +632,7 @@ export default function PatientHistoryPage() {
     <Suspense
       fallback={
         <PortalLayout>
-          <div className="py-24 text-center text-slate-400 animate-pulse text-sm">
+          <div className="py-24 text-center text-[#52635d] text-sm">
             Loading patient clinical profile...
           </div>
         </PortalLayout>

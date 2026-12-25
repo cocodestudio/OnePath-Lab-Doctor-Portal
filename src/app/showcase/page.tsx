@@ -7,21 +7,16 @@ import { PortalLayout } from "../../components/layout/PortalLayout";
 import { Button } from "../../components/ui/button";
 import { Badge } from "../../components/ui/badge";
 import { Card, CardContent } from "../../components/ui/card";
-import {
-  Smartphone,
-  Tablet,
-  Download,
-  Sparkles,
-  CheckCircle2,
-  FileText,
-  BadgePercent,
-  Activity,
-  ShieldCheck,
-  ArrowRight,
-  TrendingUp,
-  Clock,
-  ExternalLink,
-} from "lucide-react";
+import Smartphone from "@icons-d2/react/icons/smartphone-linear";
+import Tablet from "@icons-d2/react/icons/tablet-linear";
+import Download from "@icons-d2/react/icons/download-linear";
+import Sparkles from "@icons-d2/react/icons/stars-minimalistic-linear";
+import CheckCircle2 from "@icons-d2/react/icons/check-circle-linear";
+import FileText from "@icons-d2/react/icons/file-text-linear";
+import BadgePercent from "@icons-d2/react/icons/sale-linear";
+import Activity from "@icons-d2/react/icons/heart-pulse-linear";
+import ArrowRight from "@icons-d2/react/icons/arrow-right-linear";
+import TrendingUp from "@icons-d2/react/icons/graph-up-linear";
 
 export default function ShowcasePage() {
   const [activeTab, setActiveTab] = useState<"reports" | "commission" | "timeline">("reports");
@@ -191,13 +186,13 @@ export default function ShowcasePage() {
                   {/* Dynamic Island */}
                   <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-28 h-7 bg-black rounded-full z-40 flex items-center justify-between px-3 shadow-sm">
                     <div className="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-800" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 animate-pulse" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                   </div>
 
                   {/* Mobile Status Bar */}
                   <div className="h-10 px-6 pt-2 flex items-center justify-between text-[11px] font-bold text-slate-800 z-30 shrink-0">
                     <span>9:41</span>
-                    <div className="flex items-center gap-1.5 text-[10px]">
+                    <div className="flex items-center gap-1.5 text-[11px]">
                       <span>5G</span>
                       <div className="w-4 h-2 rounded-xs border border-slate-800 p-0.5">
                         <div className="w-full h-full bg-slate-800" />
@@ -215,7 +210,7 @@ export default function ShowcasePage() {
                         OnePath <span className="text-emerald-700">Lab</span>
                       </div>
                     </div>
-                    <Badge variant="success" className="text-[9px] py-0 px-1.5">
+                    <Badge variant="success" className="text-[11px] py-0 px-1.5">
                       Doctor
                     </Badge>
                   </div>
@@ -224,57 +219,57 @@ export default function ShowcasePage() {
                   <div className="flex-1 p-3.5 space-y-3 overflow-y-auto">
                     {activeTab === "reports" && (
                       <div className="space-y-2.5">
-                        <div className="bg-gradient-to-r from-emerald-50 to-teal-50 p-3 rounded-2xl border border-emerald-200/90 shadow-2xs">
-                          <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                        <div className="bg-emerald-50/70 p-3 rounded-[8px] border border-emerald-200/90 shadow-2xs">
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
                             Pathology Report
                           </div>
                           <div className="text-xs font-extrabold text-slate-900 mt-0.5">
                             Mr. Ramesh Kumar, 45Y
                           </div>
-                          <div className="text-[10.5px] text-slate-500 font-medium mt-0.5">
+                          <div className="text-[11px] text-[#52635d] font-medium mt-0.5">
                             CBC + Lipid Profile + HbA1c
                           </div>
                           <div className="mt-2.5 flex items-center justify-between">
-                            <Badge variant="success" className="text-[9.5px]">
+                            <Badge variant="success" className="text-[11px]">
                               VERIFIED & READY
                             </Badge>
-                            <div className="px-2.5 py-1 bg-emerald-700 text-white rounded-lg text-[10px] font-bold flex items-center gap-1 shadow-2xs">
+                            <div className="px-2.5 py-1 bg-[#185e48] text-white rounded-[4px] text-[11px] font-bold flex items-center gap-1 shadow-2xs">
                               <Download className="w-2.5 h-2.5" />
                               <span>PDF Ready</span>
                             </div>
                           </div>
                         </div>
 
-                        <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
-                          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        <div className="bg-white p-3 rounded-[8px] border border-slate-200 shadow-2xs">
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-[#52635d]">
                             Biochemistry Report
                           </div>
                           <div className="text-xs font-bold text-slate-800 mt-0.5">
                             Mrs. Sunita Verma, 38Y
                           </div>
-                          <div className="text-[10.5px] text-slate-500 font-medium mt-0.5">
+                          <div className="text-[11px] text-[#52635d] font-medium mt-0.5">
                             Thyroid Profile (T3, T4, TSH)
                           </div>
                           <div className="mt-2 flex items-center justify-between">
-                            <Badge variant="success" className="text-[9.5px]">
+                            <Badge variant="success" className="text-[11px]">
                               VERIFIED
                             </Badge>
-                            <span className="text-[10px] text-slate-400 font-mono">Today, 10:15 AM</span>
+                            <span className="text-[11px] text-[#52635d] font-mono">Today, 10:15 AM</span>
                           </div>
                         </div>
 
-                        <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
-                          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        <div className="bg-white p-3 rounded-[8px] border border-slate-200 shadow-2xs">
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-[#52635d]">
                             Microbiology Culture
                           </div>
                           <div className="text-xs font-bold text-slate-800 mt-0.5">
                             Master Aarav, 12Y
                           </div>
                           <div className="mt-2 flex items-center justify-between">
-                            <Badge variant="warning" className="text-[9.5px]">
+                            <Badge variant="warning" className="text-[11px]">
                               IN INCUBATION
                             </Badge>
-                            <span className="text-[10px] text-slate-400 font-mono">TAT ~18h</span>
+                            <span className="text-[11px] text-[#52635d] font-mono">TAT ~18h</span>
                           </div>
                         </div>
                       </div>
@@ -282,38 +277,38 @@ export default function ShowcasePage() {
 
                     {activeTab === "commission" && (
                       <div className="space-y-2.5">
-                        <div className="bg-gradient-to-br from-emerald-600 to-teal-800 p-3.5 rounded-2xl text-white shadow-sm">
-                          <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
+                        <div className="bg-[#185e48] p-3.5 rounded-[8px] text-white shadow-sm">
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-200">
                             Total Doctor Commission
                           </div>
-                          <div className="text-xl font-extrabold font-mono mt-0.5">
+                          <div className="text-xl font-extrabold font-mono tabular-nums mt-0.5">
                             ₹18,450.00
                           </div>
-                          <div className="text-[10px] text-emerald-100 mt-1 flex items-center gap-1">
+                          <div className="text-[11px] text-emerald-100 mt-1 flex items-center gap-1">
                             <TrendingUp className="w-3 h-3" />
                             <span>+14.2% from last cycle</span>
                           </div>
                         </div>
 
-                        <div className="bg-white p-2.5 rounded-2xl border border-slate-200 text-xs space-y-2">
-                          <div className="text-[10px] font-bold uppercase text-slate-400">
+                        <div className="bg-white p-2.5 rounded-[8px] border border-slate-200 text-xs space-y-2">
+                          <div className="text-[11px] font-bold uppercase text-[#52635d]">
                             Recent Patient Cuts
                           </div>
                           <div className="flex items-center justify-between py-1 border-b border-slate-100">
                             <div>
                               <div className="font-bold text-slate-800">Ramesh Kumar</div>
-                              <div className="text-[10px] text-slate-400">Bill #BL-1029</div>
+                              <div className="text-[11px] text-[#52635d]">Bill #BL-1029</div>
                             </div>
-                            <div className="text-right font-mono font-bold text-emerald-700">
+                            <div className="text-right font-mono tabular-nums font-bold text-[#185e48]">
                               +₹350.00
                             </div>
                           </div>
                           <div className="flex items-center justify-between py-1">
                             <div>
                               <div className="font-bold text-slate-800">Sunita Verma</div>
-                              <div className="text-[10px] text-slate-400">Bill #BL-1030</div>
+                              <div className="text-[11px] text-[#52635d]">Bill #BL-1030</div>
                             </div>
-                            <div className="text-right font-mono font-bold text-emerald-700">
+                            <div className="text-right font-mono tabular-nums font-bold text-[#185e48]">
                               +₹220.00
                             </div>
                           </div>
@@ -323,21 +318,21 @@ export default function ShowcasePage() {
 
                     {activeTab === "timeline" && (
                       <div className="space-y-2.5">
-                        <div className="bg-rose-50 border border-rose-200 p-3 rounded-2xl shadow-2xs">
-                          <div className="flex items-center gap-1.5 text-rose-800 font-bold text-[10px] uppercase">
-                            <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                        <div className="bg-rose-50 border border-rose-200 p-3 rounded-[8px] shadow-2xs">
+                          <div className="flex items-center gap-1.5 text-rose-800 font-bold text-[11px] uppercase">
+                            <span className="w-2 h-2 rounded-full bg-rose-600" />
                             <span>Critical Panic Alert</span>
                           </div>
                           <div className="text-xs font-extrabold text-rose-900 mt-1">
                             Potassium (Serum): 6.9 mmol/L
                           </div>
-                          <div className="text-[10px] text-rose-700 mt-0.5">
+                          <div className="text-[11px] text-rose-700 mt-0.5">
                             Patient: Anil Sharma (Ward 3B) • Notified Pathologist
                           </div>
                         </div>
 
-                        <div className="bg-white p-3 rounded-2xl border border-slate-200 text-xs space-y-2">
-                          <div className="text-[10px] font-bold text-slate-400 uppercase">
+                        <div className="bg-white p-3 rounded-[8px] border border-slate-200 text-xs space-y-2">
+                          <div className="text-[11px] font-bold text-[#52635d] uppercase">
                             Turnaround Timeline (TAT)
                           </div>
                           <div className="flex items-center gap-2 text-[11px] text-slate-700">
@@ -377,7 +372,7 @@ export default function ShowcasePage() {
                         <div className="font-extrabold text-slate-900 text-sm">
                           OnePath Lab — Doctor Portal (Tablet HD)
                         </div>
-                        <div className="text-[10px] text-slate-400">12.9" iPad Retina View</div>
+                        <div className="text-[11px] text-[#52635d]">12.9" iPad Retina View</div>
                       </div>
                     </div>
                     <Badge variant="success" className="text-xs">
@@ -387,15 +382,15 @@ export default function ShowcasePage() {
 
                   {/* Tablet Body Content */}
                   <div className="grid grid-cols-2 gap-3 mt-3 overflow-hidden flex-1">
-                    <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+                    <div className="bg-white p-3 rounded-[8px] border border-slate-200 shadow-2xs">
                       <div className="text-xs font-bold text-slate-800">Cumulative Investigations</div>
-                      <div className="text-2xl font-extrabold text-emerald-800 font-mono mt-1">1,248</div>
-                      <div className="text-[10px] text-slate-500 mt-1">Turnaround rate: 98.4% within 3 hours</div>
+                      <div className="text-2xl font-extrabold text-emerald-800 font-mono tabular-nums mt-1">1,248</div>
+                      <div className="text-[11px] text-[#52635d] mt-1">Turnaround rate: 98.4% within 3 hours</div>
                     </div>
-                    <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+                    <div className="bg-white p-3 rounded-[8px] border border-slate-200 shadow-2xs">
                       <div className="text-xs font-bold text-slate-800">Direct PDF Downloads</div>
-                      <div className="text-2xl font-extrabold text-teal-800 font-mono mt-1">100% Ready</div>
-                      <div className="text-[10px] text-slate-500 mt-1">Encrypted, letterhead-backed</div>
+                      <div className="text-2xl font-extrabold text-teal-800 font-mono tabular-nums mt-1">100% Ready</div>
+                      <div className="text-[11px] text-[#52635d] mt-1">Encrypted, letterhead-backed</div>
                     </div>
                   </div>
                 </div>

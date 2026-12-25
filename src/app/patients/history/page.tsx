@@ -18,7 +18,7 @@ function RedirectHandler() {
   }, [id, router]);
 
   return (
-    <div className="py-24 text-center text-slate-400 animate-pulse text-sm">
+    <div className="py-24 text-center text-[#52635d] text-sm">
       Loading patient clinical history...
     </div>
   );
@@ -29,7 +29,7 @@ export default function PatientHistoryRedirectPage() {
     <PortalLayout>
       <Suspense
         fallback={
-          <div className="py-24 text-center text-slate-400 animate-pulse text-sm">
+          <div className="py-24 text-center text-[#52635d] text-sm">
             Loading patient clinical history...
           </div>
         }

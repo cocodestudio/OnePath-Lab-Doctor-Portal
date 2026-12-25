@@ -3,20 +3,17 @@
 import React, { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import {
-  Mail,
-  Lock,
-  Phone,
-  ArrowRight,
-  RefreshCw,
-  Eye,
-  EyeOff,
-  MessageSquare,
-  ShieldCheck,
-  AlertCircle,
-  CheckCircle2,
-  Stethoscope,
-} from "lucide-react";
+import Mail from "@icons-d2/react/icons/letter-linear";
+import Lock from "@icons-d2/react/icons/lock-linear";
+import Phone from "@icons-d2/react/icons/phone-linear";
+import ArrowRight from "@icons-d2/react/icons/arrow-right-linear";
+import RefreshCw from "@icons-d2/react/icons/refresh-linear";
+import Eye from "@icons-d2/react/icons/eye-linear";
+import EyeOff from "@icons-d2/react/icons/eye-closed-linear";
+import MessageSquare from "@icons-d2/react/icons/chat-round-dots-linear";
+import ShieldCheck from "@icons-d2/react/icons/shield-check-linear";
+import AlertCircle from "@icons-d2/react/icons/danger-circle-linear";
+import CheckCircle2 from "@icons-d2/react/icons/check-circle-linear";
 import { useAuth } from "../../lib/auth-context";
 import { loginWithPassword, sendOtp, verifyOtp } from "../../lib/api-client";
 import { toast } from "../../components/ui/toast";
@@ -158,13 +155,14 @@ function LoginContent() {
       <div className="w-full max-w-md">
         {/* Brand Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white border border-slate-200/90 shadow-xs mb-3.5 p-2">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-[8px] bg-white border border-[#e5e8e6] shadow-xs mb-3.5 p-2">
             <Image
               src="/onepath-logo.png"
               alt="OnePath Lab"
               width={40}
               height={40}
-              className="object-contain w-10 h-10"
+              style={{ width: "auto", height: "auto", maxWidth: "100%", maxHeight: "100%" }}
+              className="object-contain"
               priority
             />
           </div>
@@ -213,13 +211,13 @@ function LoginContent() {
                 }`}
               >
                 <span>WhatsApp OTP</span>
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-600" />
               </button>
             </div>
 
             {/* Error Feedback Banner */}
             {errorMessage && (
-              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200/80 text-rose-800 text-xs flex items-start gap-2 shadow-2xs animate-shake">
+              <div className="p-3 rounded-[6px] bg-rose-50 border border-rose-200/80 text-rose-800 text-xs flex items-start gap-2 shadow-2xs">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
                 <span className="flex-1 leading-relaxed">{errorMessage}</span>
               </div>
@@ -233,7 +231,7 @@ function LoginContent() {
                     Registered Email or Phone
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Mail className="w-4 h-4 text-[#52635d] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       value={identifier}
@@ -241,7 +239,7 @@ function LoginContent() {
                       placeholder="doctor@clinic.com or 9876543210"
                       required
                       autoComplete="username"
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50/60 border border-slate-200 focus:bg-white focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 text-xs sm:text-sm text-slate-900 transition shadow-2xs"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-[6px] bg-slate-50/60 border border-[#dce2df] focus:bg-white focus:border-[#185e48] focus:outline-none focus:ring-2 focus:ring-emerald-600/20 text-base sm:text-sm text-slate-900 transition shadow-2xs"
                     />
                   </div>
                 </div>
@@ -251,7 +249,7 @@ function LoginContent() {
                     Secret Password
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Lock className="w-4 h-4 text-[#52635d] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type={showPassword ? "text" : "password"}
                       value={password}
@@ -259,12 +257,13 @@ function LoginContent() {
                       placeholder="••••••••••••"
                       required
                       autoComplete="current-password"
-                      className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50/60 border border-slate-200 focus:bg-white focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 text-xs sm:text-sm text-slate-900 transition shadow-2xs"
+                      className="w-full pl-10 pr-10 py-2.5 rounded-[6px] bg-slate-50/60 border border-[#dce2df] focus:bg-white focus:border-[#185e48] focus:outline-none focus:ring-2 focus:ring-emerald-600/20 text-base sm:text-sm text-slate-900 transition shadow-2xs"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#52635d] hover:text-slate-700 p-1 cursor-pointer"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -299,14 +298,14 @@ function LoginContent() {
                         WhatsApp Registered Mobile
                       </label>
                       <div className="relative">
-                        <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <Phone className="w-4 h-4 text-[#52635d] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                         <input
                           type="tel"
                           value={otpPhone}
                           onChange={(e) => setOtpPhone(e.target.value)}
                           placeholder="e.g. 9876543210"
                           required
-                          className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50/60 border border-slate-200 focus:bg-white focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 text-xs sm:text-sm text-slate-900 font-mono transition shadow-2xs"
+                          className="w-full pl-10 pr-3.5 py-2.5 rounded-[6px] bg-slate-50/60 border border-[#dce2df] focus:bg-white focus:border-[#185e48] focus:outline-none focus:ring-2 focus:ring-emerald-600/20 text-base sm:text-sm text-slate-900 font-mono transition shadow-2xs"
                         />
                       </div>
                     </div>

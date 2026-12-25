@@ -14,15 +14,11 @@ import {
   fetchDoctorAnalytics,
 } from "../../lib/api-client";
 import { DoctorReport, DoctorAnalytics } from "../../lib/types";
-import {
-  Stethoscope,
-  FileText,
-  Users,
-  BadgePercent,
-  ArrowRight,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import Stethoscope from "@icons-d2/react/icons/stethoscope-linear";
+import FileText from "@icons-d2/react/icons/file-text-linear";
+import Users from "@icons-d2/react/icons/users-group-rounded-linear";
+import BadgePercent from "@icons-d2/react/icons/sale-linear";
+import ArrowRight from "@icons-d2/react/icons/arrow-right-linear";
 
 export default function DashboardPage() {
   const { doctor, token } = useAuth();

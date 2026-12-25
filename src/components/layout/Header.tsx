@@ -4,17 +4,13 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  Menu,
-  Search,
-  LogOut,
-  User,
-  Phone,
-  FileText,
-  ArrowRight,
-  Loader2,
-  X,
-} from "lucide-react";
+import Menu from "@icons-d2/react/icons/hamburger-menu-linear";
+import Search from "@icons-d2/react/icons/magnifier-linear";
+import LogOut from "@icons-d2/react/icons/logout-2-linear";
+import User from "@icons-d2/react/icons/user-linear";
+import Phone from "@icons-d2/react/icons/phone-linear";
+import ArrowRight from "@icons-d2/react/icons/arrow-right-linear";
+import Loader2 from "@icons-d2/react/icons/refresh-linear";
 import { useAuth } from "../../lib/auth-context";
 import { fetchDoctorPatients } from "../../lib/api-client";
 import { Avatar, AvatarFallback } from "../ui/avatar";
@@ -130,7 +126,7 @@ export function Header({ onOpenMobile }: HeaderProps) {
             className="lg:hidden flex items-center shrink-0 mr-1"
             title={`${brandName} Doctor Portal`}
           >
-            <div className="w-8 h-8 rounded-xl bg-white border border-slate-200/90 p-1 flex items-center justify-center shrink-0 shadow-2xs">
+            <div className="w-8 h-8 rounded-[6px] bg-white border border-[#e5e8e6] p-1 flex items-center justify-center shrink-0 shadow-2xs">
               {isWhiteLabelled && brandLogo !== "/onepath-logo.png" ? (
                 <img src={brandLogo} alt={brandName} className="object-contain w-6 h-6 rounded" />
               ) : (
@@ -139,7 +135,8 @@ export function Header({ onOpenMobile }: HeaderProps) {
                   alt={brandName}
                   width={24}
                   height={24}
-                  className="object-contain w-6 h-6"
+                  style={{ width: "auto", height: "auto", maxWidth: "100%", maxHeight: "100%" }}
+                  className="object-contain"
                 />
               )}
             </div>
@@ -148,7 +145,7 @@ export function Header({ onOpenMobile }: HeaderProps) {
           {/* Quick Search Bar with Instant Live Patient Dropdown */}
           <div ref={searchContainerRef} className="relative w-full">
             <form onSubmit={handleSearchSubmit} className="relative w-full">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#52635d] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
@@ -160,11 +157,11 @@ export function Header({ onOpenMobile }: HeaderProps) {
                   if (e.key === "Escape") setShowDropdown(false);
                 }}
                 placeholder="Search patient by name, mobile, or ID..."
-                className="w-full pl-9 pr-12 py-2 rounded-xl border border-slate-200/90 bg-slate-50/70 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 text-xs sm:text-sm placeholder:text-slate-400 transition-all shadow-2xs"
+                className="w-full pl-9 pr-12 py-2 rounded-[6px] border border-[#e5e8e6] bg-slate-50/70 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-[#185e48] text-base sm:text-sm placeholder:text-slate-500 transition-all shadow-2xs"
               />
-              <div className="hidden sm:flex items-center gap-0.5 absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-slate-400 bg-white border border-slate-200 px-1.5 py-0.5 rounded-md pointer-events-none">
+              <div className="hidden sm:flex items-center gap-0.5 absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-[#52635d] bg-white border border-[#e5e8e6] px-1.5 py-0.5 rounded-[4px] pointer-events-none">
                 {isSearching ? (
-                  <Loader2 className="w-3 h-3 animate-spin text-emerald-600" />
+                  <Loader2 className="w-3 h-3 animate-spin text-[#185e48]" />
                 ) : (
                   <span>↵</span>
                 )}
@@ -173,18 +170,18 @@ export function Header({ onOpenMobile }: HeaderProps) {
 
             {/* Instant Patient Search Results Dropdown */}
             {showDropdown && searchQuery.trim().length >= 2 && (
-              <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden z-50 animate-in fade-in-50 slide-in-from-top-2 duration-150">
-                <div className="p-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-[8px] border border-[#e5e8e6] shadow-xl overflow-hidden z-50">
+                <div className="p-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#52635d] uppercase tracking-wider">
                   <span className="flex items-center gap-1.5">
-                    <User className="w-3.5 h-3.5 text-emerald-600" />
+                    <User className="w-3.5 h-3.5 text-[#185e48]" />
                     <span>Referred Patients</span>
                   </span>
                   {isSearching ? (
-                    <span className="text-emerald-600 font-semibold flex items-center gap-1 normal-case text-xs">
+                    <span className="text-[#185e48] font-semibold flex items-center gap-1 normal-case text-xs">
                       <Loader2 className="w-3 h-3 animate-spin" /> Searching...
                     </span>
                   ) : (
-                    <span className="font-mono text-[10px] font-normal lowercase text-slate-400">
+                    <span className="font-mono text-[11px] font-normal lowercase text-[#52635d]">
                       {searchResults.length} found
                     </span>
                   )}
@@ -193,8 +190,8 @@ export function Header({ onOpenMobile }: HeaderProps) {
                 <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
                   {isSearching && searchResults.length === 0 ? (
                     <div className="p-4 space-y-2">
-                      <div className="h-4 bg-slate-100 rounded animate-pulse w-3/4" />
-                      <div className="h-3 bg-slate-100 rounded animate-pulse w-1/2" />
+                      <div className="h-4 shimmer-box rounded w-3/4" />
+                      <div className="h-3 shimmer-box rounded w-1/2" />
                     </div>
                   ) : searchResults.length === 0 ? (
                     <div className="p-6 text-center text-slate-500 text-xs">
@@ -287,7 +284,7 @@ export function Header({ onOpenMobile }: HeaderProps) {
               <div className="font-bold text-slate-900 truncate max-w-[160px]">
                 {doctor?.name || "Doctor"}
               </div>
-              <div className="text-[10.5px] text-slate-500 truncate max-w-[160px]">
+              <div className="text-[11px] text-[#52635d] truncate max-w-[160px]">
                 {doctor?.specialty || "Referring Clinician"}
               </div>
             </div>

@@ -1,16 +1,10 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import {
-  X,
-  Printer,
-  Download,
-  CheckCircle2,
-  AlertTriangle,
-  Building2,
-  RefreshCw,
-  Share2,
-} from "lucide-react";
+import X from "@icons-d2/react/icons/close-circle-linear";
+import Printer from "@icons-d2/react/icons/printer-linear";
+import Download from "@icons-d2/react/icons/download-linear";
+import RefreshCw from "@icons-d2/react/icons/refresh-linear";
 import { DoctorReport, TestResultItem } from "../../lib/types";
 import { fetchDoctorSingleReport } from "../../lib/api-client";
 import { downloadReportPdf, printReportElement } from "../../lib/pdf-downloader";
@@ -101,9 +95,9 @@ export function ReportPreviewModal({ reportId, onClose }: ReportPreviewModalProp
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
       {/* Modal Dialog Container */}
-      <div className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl flex flex-col max-h-[96vh] overflow-hidden border border-slate-200">
+      <div className="bg-white w-full max-w-4xl rounded-[8px] shadow-2xl flex flex-col max-h-[96vh] overflow-hidden border border-[#e5e8e6]">
         {/* Modal Top Control Bar (LIS Forest Emerald Theme) */}
-        <div className="px-4 sm:px-6 py-3.5 gradient-primary text-white flex items-center justify-between gap-3 shrink-0">
+        <div className="px-4 sm:px-6 py-3.5 bg-[#185e48] text-white flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <span className="text-xs sm:text-sm font-bold truncate text-white">
               {report?.patient?.name || "Patient"}
@@ -203,9 +197,9 @@ export function ReportPreviewModal({ reportId, onClose }: ReportPreviewModalProp
                 </div>
 
                 {/* PATIENT DEMOGRAPHICS STRIP */}
-                <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200 text-xs mb-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="bg-slate-50 rounded-[6px] p-3.5 border border-[#e5e8e6] text-xs mb-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase font-semibold">
+                    <span className="text-[#52635d] block text-[11px] uppercase font-semibold">
                       Patient Name
                     </span>
                     <strong className="text-slate-900 text-sm">
@@ -213,7 +207,7 @@ export function ReportPreviewModal({ reportId, onClose }: ReportPreviewModalProp
                     </strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase font-semibold">
+                    <span className="text-[#52635d] block text-[11px] uppercase font-semibold">
                       Age / Gender
                     </span>
                     <span className="text-slate-800 font-medium">
@@ -222,15 +216,15 @@ export function ReportPreviewModal({ reportId, onClose }: ReportPreviewModalProp
                     </span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase font-semibold">
+                    <span className="text-[#52635d] block text-[11px] uppercase font-semibold">
                       Referred By
                     </span>
-                    <strong className="text-emerald-700">
+                    <strong className="text-[#185e48]">
                       {doctor?.name || "Self"}
                     </strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase font-semibold">
+                    <span className="text-[#52635d] block text-[11px] uppercase font-semibold">
                       Report Date
                     </span>
                     <span className="text-slate-800 font-medium">
@@ -302,11 +296,11 @@ export function ReportPreviewModal({ reportId, onClose }: ReportPreviewModalProp
                     <p className="font-semibold text-slate-700">
                       {lab?.white_label?.enabled ? (lab.white_label.brand_name || lab.name) : "OnePath Laboratory Information System"}
                     </p>
-                    <p className="text-[10px] text-slate-400">Authentic Diagnostic Medical Record • Digitally Signed</p>
+                    <p className="text-[11px] text-[#52635d]">Authentic Diagnostic Medical Record • Digitally Signed</p>
                   </div>
                   <div className="text-right">
                     <div className="font-bold text-slate-900 text-sm">Authorized Signatory</div>
-                    <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">
+                    <p className="text-[11px] text-[#185e48] font-semibold mt-0.5">
                       ✓ Electronically Verified & Released
                     </p>
                   </div>

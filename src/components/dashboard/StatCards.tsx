@@ -1,7 +1,11 @@
 "use client";
 
 import React from "react";
-import { Users, FileText, CheckCircle2, Clock, TrendingUp, Sparkles } from "lucide-react";
+import Users from "@icons-d2/react/icons/users-group-rounded-linear";
+import FileText from "@icons-d2/react/icons/file-text-linear";
+import CheckCircle2 from "@icons-d2/react/icons/check-circle-linear";
+import Clock from "@icons-d2/react/icons/clock-circle-linear";
+import TrendingUp from "@icons-d2/react/icons/graph-up-linear";
 import { Card, CardContent } from "../ui/card";
 import { Badge } from "../ui/badge";
 
@@ -69,11 +73,11 @@ export function StatCards({ metrics }: StatCardsProps) {
             
             <CardContent className="p-5">
               <div className="flex items-center justify-between mb-3.5">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">
+                <span className="text-[11px] font-bold text-[#52635d] uppercase tracking-wider truncate">
                   {card.title}
                 </span>
                 <div
-                  className={`w-9 h-9 rounded-xl border ${card.iconBg} flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-110 group-hover:rotate-3 transition-transform duration-200 ease-out`}
+                  className={`w-9 h-9 rounded-[6px] border ${card.iconBg} flex items-center justify-center shrink-0 shadow-2xs`}
                 >
                   <Icon className="w-4 h-4" />
                 </div>
@@ -83,13 +87,13 @@ export function StatCards({ metrics }: StatCardsProps) {
                 <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight tabular-nums">
                   {card.value}
                 </div>
-                <Badge variant={card.badgeVariant} className="text-[10.5px] font-semibold group-hover:shadow-xs transition-shadow">
+                <Badge variant={card.badgeVariant} className="text-[11px] font-semibold tabular-nums">
                   <TrendingUp className="w-3 h-3 shrink-0" />
                   <span>{card.trend}</span>
                 </Badge>
               </div>
 
-              <div className="mt-2.5 text-[11px] text-slate-400 font-medium truncate">
+              <div className="mt-2.5 text-[11px] text-[#52635d] font-medium truncate">
                 {card.subtext}
               </div>
             </CardContent>

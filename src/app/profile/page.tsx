@@ -13,7 +13,7 @@ export default function ProfilePage() {
 
   return (
     <PortalLayout>
-      <div className="py-24 text-center text-slate-400 animate-pulse text-sm">
+      <div className="py-24 text-center text-[#52635d] text-sm">
         Redirecting to dashboard...
       </div>
     </PortalLayout>

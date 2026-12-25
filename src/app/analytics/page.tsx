@@ -19,26 +19,18 @@ import {
   TableCell,
 } from "../../components/ui/table";
 import { TableShimmer } from "../../components/ui/Shimmer";
-import {
-  BadgePercent,
-  TrendingUp,
-  Receipt,
-  Search,
-  Calendar,
-  Filter,
-  RefreshCw,
-  Phone,
-  User,
-  CheckCircle2,
-  Clock,
-  AlertCircle,
-  FileText,
-  IndianRupee,
-  Layers,
-  ArrowRight,
-  X,
-  Printer,
-} from "lucide-react";
+import BadgePercent from "@icons-d2/react/icons/sale-linear";
+import TrendingUp from "@icons-d2/react/icons/graph-up-linear";
+import Receipt from "@icons-d2/react/icons/bill-list-linear";
+import Search from "@icons-d2/react/icons/magnifier-linear";
+import Calendar from "@icons-d2/react/icons/calendar-linear";
+import RefreshCw from "@icons-d2/react/icons/refresh-linear";
+import CheckCircle2 from "@icons-d2/react/icons/check-circle-linear";
+import Clock from "@icons-d2/react/icons/clock-circle-linear";
+import AlertCircle from "@icons-d2/react/icons/danger-circle-linear";
+import IndianRupee from "@icons-d2/react/icons/wallet-money-linear";
+import X from "@icons-d2/react/icons/close-circle-linear";
+import Printer from "@icons-d2/react/icons/printer-linear";
 
 export default function ReferralCommissionPage() {
   const { token, doctor } = useAuth();
@@ -237,7 +229,7 @@ export default function ReferralCommissionPage() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by patient name, phone, or bill ID..."
-                className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200/90 bg-slate-50/70 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 text-xs sm:text-sm placeholder:text-slate-400 transition-all shadow-2xs"
+                className="w-full pl-9 pr-8 py-2 rounded-[6px] border border-[#dce2df] bg-slate-50/70 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-[#185e48] text-base sm:text-sm placeholder:text-slate-500 transition-all shadow-2xs"
               />
               {searchTerm && (
                 <button
@@ -271,9 +263,9 @@ export default function ReferralCommissionPage() {
               </div>
 
               {dateFilter === "custom" && (
-                <div className="flex items-center gap-2 flex-wrap animate-in fade-in-50">
-                  <div className="flex items-center gap-1.5 bg-white border border-slate-200/80 px-2.5 py-1.5 rounded-lg text-xs shadow-2xs">
-                    <span className="text-slate-400 font-bold text-[10px] uppercase">From:</span>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <div className="flex items-center gap-1.5 bg-white border border-slate-200/80 px-2.5 py-1.5 rounded-[6px] text-xs shadow-2xs">
+                    <span className="text-[#52635d] font-bold text-[11px] uppercase">From:</span>
                     <input
                       type="date"
                       value={startDate}
@@ -282,8 +274,8 @@ export default function ReferralCommissionPage() {
                     >
                     </input>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-white border border-slate-200/80 px-2.5 py-1.5 rounded-lg text-xs shadow-2xs">
-                    <span className="text-slate-400 font-bold text-[10px] uppercase">To:</span>
+                  <div className="flex items-center gap-1.5 bg-white border border-slate-200/80 px-2.5 py-1.5 rounded-[6px] text-xs shadow-2xs">
+                    <span className="text-[#52635d] font-bold text-[11px] uppercase">To:</span>
                     <input
                       type="date"
                       value={endDate}
@@ -376,7 +368,7 @@ export default function ReferralCommissionPage() {
                                   {b.patient_name}
                                 </div>
                               )}
-                              <div className="text-[10.5px] text-slate-400 font-mono mt-0.5">
+                              <div className="text-[11px] text-[#52635d] font-mono mt-0.5">
                                 {b.patient_code ? `#${b.patient_code}` : ""}
                                 {b.patient_phone ? ` • ${b.patient_phone}` : ""}
                               </div>
@@ -389,7 +381,7 @@ export default function ReferralCommissionPage() {
                           <div className="font-mono font-bold text-xs text-slate-800">
                             #{b.bill_number}
                           </div>
-                          <div className="text-[11px] text-slate-400 mt-0.5">
+                          <div className="text-[11px] text-[#52635d] mt-0.5">
                             {b.date || "—"}
                           </div>
                         </TableCell>
@@ -404,36 +396,36 @@ export default function ReferralCommissionPage() {
                         </TableCell>
 
                         {/* Net Billed */}
-                        <TableCell className="text-right font-mono text-xs font-semibold text-slate-700">
+                        <TableCell className="text-right font-mono tabular-nums text-xs font-semibold text-slate-700">
                           ₹{b.net_amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </TableCell>
 
                         {/* Applied Commission Rate */}
                         <TableCell className="text-center">
-                          <Badge variant="outline" className="font-mono text-[11px] bg-slate-50 font-bold">
+                          <Badge variant="outline" className="font-mono tabular-nums text-[11px] bg-slate-50 font-bold">
                             {b.commission_percent}%
                           </Badge>
                         </TableCell>
 
                         {/* Doctor Commission Cut */}
-                        <TableCell className="text-right font-mono text-sm font-extrabold text-emerald-800">
+                        <TableCell className="text-right font-mono tabular-nums text-sm font-extrabold text-[#185e48]">
                           ₹{b.doctor_commission.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </TableCell>
 
                         {/* Payment Status Badge */}
                         <TableCell className="text-center pr-5">
                           {b.status === "PAID" ? (
-                            <Badge variant="success" className="gap-1 text-[10px]">
+                            <Badge variant="success" className="gap-1 text-[11px]">
                               <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                               <span>PAID</span>
                             </Badge>
                           ) : b.status === "PARTIAL" ? (
-                            <Badge variant="warning" className="gap-1 text-[10px]">
+                            <Badge variant="warning" className="gap-1 text-[11px]">
                               <Clock className="w-3 h-3 text-amber-600" />
                               <span>PARTIAL</span>
                             </Badge>
                           ) : (
-                            <Badge variant="destructive" className="gap-1 text-[10px]">
+                            <Badge variant="destructive" className="gap-1 text-[11px]">
                               <AlertCircle className="w-3 h-3" />
                               <span>UNPAID</span>
                             </Badge>

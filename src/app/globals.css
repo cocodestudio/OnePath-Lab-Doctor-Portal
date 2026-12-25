@@ -9,28 +9,30 @@
 
 :root {
   --background: #fbfbfa;
-  --foreground: #0f172a;
+  --foreground: #101f1a;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #101f1a;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --popover-foreground: #101f1a;
   --primary: #185e48;
   --primary-hover: #134e3b;
   --primary-foreground: #ffffff;
   --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f8fafc;
-  --muted-foreground: #64748b;
+  --secondary-foreground: #101f1a;
+  --muted: #f4f6f5;
+  --muted-foreground: #52635d;
   --accent: #ecfdf5;
   --accent-foreground: #185e48;
-  --destructive: #ef4444;
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #185e48;
-  --radius: 0.875rem;
+  --border: #e5e8e6;
+  --input: #dce2df;
+  --ring: #0f766e;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius: 6px;
 
-  /* Emil Kowalski Motion Physics & Easing Standards */
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring-snappy: cubic-bezier(0.2, 0.9, 0.3, 1);
   --ease-out-quad: cubic-bezier(0.25, 1, 0.5, 1);
@@ -43,7 +45,7 @@ html {
   scroll-behavior: smooth !important;
 }
 
-/* ── Mobile Font Size Lock & Global Text-Selection Protection ── */
+/* ── Mobile Font Size Lock & Readable Defaults ── */
 html, body {
   -webkit-text-size-adjust: 100% !important;
   text-size-adjust: 100% !important;
@@ -54,25 +56,44 @@ html, body {
   font-family: inherit;
 }
 
-/* ── Disable Text Copy Globally Across Entire Portal ── */
-*, *::before, *::after {
-  -webkit-user-select: none !important;
-  user-select: none !important;
+/* Keep chrome controls non-selectable while keeping clinical records, IDs, and values selectable */
+button, nav, aside, [role="button"], .select-none {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-/* Permit inputs and textareas to be editable & selectable for typing */
-input, textarea {
-  -webkit-user-select: text !important;
-  user-select: text !important;
+input, textarea, select, td, th, code, pre, p, span, dd, dt, .selectable {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
-/* LIS Brand Emerald Gradient Utility */
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* LIS Brand Emerald Utility */
 .gradient-primary {
-  background: linear-gradient(135deg, #185e48 0%, #0e3b2e 100%);
+  background: #185e48;
 }
 
 .gradient-primary-soft {
-  background: linear-gradient(135deg, #e6f4ea 0%, #e0f2f1 100%);
+  background: #ecfdf5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ── Custom Clean Scrollbar ── */

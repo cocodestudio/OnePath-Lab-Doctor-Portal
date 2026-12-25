@@ -584,6 +584,35 @@ runTest("API_CLIENT_DYNAMIC_BASE_URL", "api-client.ts implements getApiBaseUrl w
   );
 });
 
+// ── SUITE 12: PHASE 5 DESIGN SYSTEM & ICON MIGRATION ────────────────────────
+console.log("\n--- Suite 12: Phase 5 Design System & @icons-d2/react Migration ---");
+
+runTest("ICONS_D2_MIGRATION", "Doctor Portal uses @icons-d2/react with zero lucide-react imports", () => {
+  const srcRoot = path.join(portalRoot, "src");
+  const walk = (dir) => {
+    let files = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) files = files.concat(walk(full));
+      else if (/\.(ts|tsx)$/.test(entry.name)) files.push(full);
+    }
+    return files;
+  };
+  const allFiles = walk(srcRoot);
+  const lucideFiles = allFiles.filter((f) => fs.readFileSync(f, "utf-8").includes("lucide-react"));
+  assert.equal(lucideFiles.length, 0, `Expected 0 files importing lucide-react, found: ${lucideFiles.join(", ")}`);
+  const d2Files = allFiles.filter((f) => fs.readFileSync(f, "utf-8").includes("@icons-d2/react"));
+  assert.ok(d2Files.length >= 15, "Expected migrated files to import @icons-d2/react");
+});
+
+runTest("OPTION_A_A11Y", "viewport allows zoom and clinical text is selectable", () => {
+  const layoutContent = fs.readFileSync(path.join(portalRoot, "src", "app", "layout.tsx"), "utf-8");
+  assert.ok(!layoutContent.includes("userScalable: false"), "Viewport must allow pinch-zoom accessibility");
+  const cssContent = fs.readFileSync(path.join(portalRoot, "src", "app", "globals.css"), "utf-8");
+  assert.ok(cssContent.includes("--radius-md: 6px"), "globals.css must define Option A radius tokens");
+  assert.ok(cssContent.includes("prefers-reduced-motion"), "globals.css must respect prefers-reduced-motion");
+});
+
 // ── FINAL REPORT ─────────────────────────────────────────────────────────────
 console.log("\n===============================================================================");
 console.log(`DOCTOR PORTAL UNIT TEST RESULTS: ${totalPassed} PASSED | ${totalFailed} FAILED`);

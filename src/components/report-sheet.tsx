@@ -1,5 +1,5 @@
 import * as React from "react";
-import { FileText } from "lucide-react";
+import FileText from "@icons-d2/react/icons/file-text-linear";
 import { QRCodeSVG } from "qrcode.react";
 import { getCleanLetterheadUrl } from "@/lib/api-client";
 import { BarcodeSVG } from "@/components/barcode-svg";

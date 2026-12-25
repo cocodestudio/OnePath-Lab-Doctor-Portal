@@ -27,19 +27,15 @@ import {
   TableHead,
   TableCell,
 } from "../../components/ui/table";
-import {
-  FileText,
-  Search,
-  RefreshCw,
-  CheckCircle2,
-  Clock,
-  Download,
-  ChevronLeft,
-  ChevronRight,
-  Calendar,
-  X,
-  Filter,
-} from "lucide-react";
+import FileText from "@icons-d2/react/icons/file-text-linear";
+import Search from "@icons-d2/react/icons/magnifier-linear";
+import RefreshCw from "@icons-d2/react/icons/refresh-linear";
+import CheckCircle2 from "@icons-d2/react/icons/check-circle-linear";
+import Clock from "@icons-d2/react/icons/clock-circle-linear";
+import Download from "@icons-d2/react/icons/download-linear";
+import ChevronLeft from "@icons-d2/react/icons/alt-arrow-left-linear";
+import ChevronRight from "@icons-d2/react/icons/alt-arrow-right-linear";
+import X from "@icons-d2/react/icons/close-circle-linear";
 
 function ReportsContent() {
   const searchParams = useSearchParams();
@@ -296,7 +292,7 @@ function ReportsContent() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by patient, phone, patient ID, report ID, barcode, doctor..."
-                className="w-full pl-9 pr-9 py-2 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-xs sm:text-sm transition-all"
+                className="w-full pl-9 pr-9 py-2 rounded-[6px] border border-[#dce2df] bg-slate-50/50 hover:bg-white focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-[#185e48] text-base sm:text-sm transition-all"
               />
               {searchTerm && (
                 <button
@@ -358,8 +354,8 @@ function ReportsContent() {
               {/* Custom Date Range Pickers (From / To) */}
               {dateFilter === "custom" && (
                 <div className="flex items-center gap-2 flex-wrap bg-slate-50 p-1 rounded-xl border border-slate-200">
-                  <div className="flex items-center gap-1.5 bg-white border border-slate-200/80 px-2.5 py-1.5 rounded-lg text-xs shadow-2xs">
-                    <span className="text-slate-400 font-bold text-[10px] uppercase tracking-wider">From:</span>
+                  <div className="flex items-center gap-1.5 bg-white border border-slate-200/80 px-2.5 py-1.5 rounded-[6px] text-xs shadow-2xs">
+                    <span className="text-[#52635d] font-bold text-[11px] uppercase tracking-wider">From:</span>
                     <input
                       type="date"
                       value={startDate}
@@ -370,8 +366,8 @@ function ReportsContent() {
                       className="bg-transparent text-slate-800 text-xs font-medium focus:outline-none cursor-pointer"
                     />
                   </div>
-                  <div className="flex items-center gap-1.5 bg-white border border-slate-200/80 px-2.5 py-1.5 rounded-lg text-xs shadow-2xs">
-                    <span className="text-slate-400 font-bold text-[10px] uppercase tracking-wider">To:</span>
+                  <div className="flex items-center gap-1.5 bg-white border border-slate-200/80 px-2.5 py-1.5 rounded-[6px] text-xs shadow-2xs">
+                    <span className="text-[#52635d] font-bold text-[11px] uppercase tracking-wider">To:</span>
                     <input
                       type="date"
                       value={endDate}

@@ -2,14 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import {
-  FileText,
-  ChevronRight,
-  CheckCircle2,
-  Clock,
-  Eye,
-  Download,
-} from "lucide-react";
+import FileText from "@icons-d2/react/icons/file-text-linear";
+import ChevronRight from "@icons-d2/react/icons/alt-arrow-right-linear";
+import CheckCircle2 from "@icons-d2/react/icons/check-circle-linear";
+import Clock from "@icons-d2/react/icons/clock-circle-linear";
+import Eye from "@icons-d2/react/icons/eye-linear";
 import { DoctorReport } from "../../lib/types";
 
 interface RecentReportsTableProps {

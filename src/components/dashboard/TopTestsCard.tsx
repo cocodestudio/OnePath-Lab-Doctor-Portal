@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Activity, Award, Sparkles } from "lucide-react";
+import Award from "@icons-d2/react/icons/medal-star-linear";
+import Sparkles from "@icons-d2/react/icons/stars-minimalistic-linear";
 
 interface TopTestItem {
   name: string;
@@ -49,12 +50,12 @@ export function TopTestsCard({ topTests = [] }: TopTestsCardProps) {
               <div key={item.rank} className="group">
                 <div className="flex items-center justify-between text-xs mb-1">
                   <div className="flex items-center gap-2 font-medium text-slate-800 truncate pr-2">
-                    <span className="w-5 h-5 rounded-md bg-slate-100 text-slate-600 font-bold text-[10px] flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded-[4px] bg-slate-100 text-[#52635d] font-bold text-[11px] flex items-center justify-center shrink-0">
                       #{item.rank}
                     </span>
                     <span className="truncate">{item.name}</span>
                   </div>
-                  <span className="font-bold text-slate-900 font-mono text-[11px] shrink-0">
+                  <span className="font-bold text-slate-900 font-mono tabular-nums text-[11px] shrink-0">
                     {item.count} tests
                   </span>
                 </div>
@@ -62,7 +63,7 @@ export function TopTestsCard({ topTests = [] }: TopTestsCardProps) {
                 <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                   <div
                     style={{ width: `${widthPct}%` }}
-                    className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500 group-hover:from-emerald-600 group-hover:to-teal-500"
+                    className="h-full bg-[#185e48] rounded-full transition-all duration-500"
                   />
                 </div>
               </div>

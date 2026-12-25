@@ -1,15 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  BarChart3,
-  TrendingUp,
-  Calendar,
-  Sparkles,
-  ArrowUpRight,
-  Activity,
-  Award,
-} from "lucide-react";
+import BarChart3 from "@icons-d2/react/icons/chart-square-linear";
+import TrendingUp from "@icons-d2/react/icons/graph-up-linear";
+import Sparkles from "@icons-d2/react/icons/stars-minimalistic-linear";
+import ArrowUpRight from "@icons-d2/react/icons/arrow-right-up-linear";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "../ui/card";
 import { Badge } from "../ui/badge";
 
@@ -119,7 +114,7 @@ export function ReferralTrendChart({ trends = [] }: ReferralTrendChartProps) {
           <div className="absolute inset-x-0 inset-y-6 flex flex-col justify-between pointer-events-none">
             {ySteps.map((step, i) => (
               <div key={i} className="flex items-center gap-3 w-full">
-                <span className="w-8 text-[10px] font-mono font-medium text-slate-400 text-right shrink-0">
+                <span className="w-8 text-[11px] font-mono tabular-nums font-medium text-[#52635d] text-right shrink-0">
                   {step.label}
                 </span>
                 <div className="w-full border-b border-dashed border-slate-100" />
@@ -143,12 +138,12 @@ export function ReferralTrendChart({ trends = [] }: ReferralTrendChartProps) {
                 >
                   {/* Floating Rich Tooltip on Hover */}
                   {isHovered && (
-                    <div className="absolute -top-14 z-30 bg-slate-900/95 backdrop-blur-md text-white py-1.5 px-3 rounded-xl shadow-xl shadow-slate-900/20 whitespace-nowrap border border-slate-700/80 pointer-events-none transition-all scale-100 animate-in fade-in-50 zoom-in-95">
+                    <div className="absolute -top-14 z-30 bg-slate-900/95 backdrop-blur-md text-white py-1.5 px-3 rounded-[6px] shadow-xl shadow-slate-900/20 whitespace-nowrap border border-slate-700/80 pointer-events-none transition-all">
                       <div className="text-[11px] font-bold text-white flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-emerald-400" />
                         <span>{item.month}</span>
                       </div>
-                      <div className="text-[10px] text-slate-300 font-mono mt-0.5">
+                      <div className="text-[11px] text-slate-300 font-mono tabular-nums mt-0.5">
                         {item.reports} Investigations ({Math.round((item.reports / maxVal) * 100)}% of peak)
                       </div>
                     </div>
@@ -156,7 +151,7 @@ export function ReferralTrendChart({ trends = [] }: ReferralTrendChartProps) {
 
                   {/* Peak Marker Badge */}
                   {isPeak && !isHovered && (
-                    <div className="hidden sm:inline-flex items-center gap-1 text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100/90 border border-emerald-300 px-1.5 py-0.5 rounded-md mb-1.5 shadow-2xs">
+                    <div className="hidden sm:inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100/90 border border-emerald-300 px-1.5 py-0.5 rounded-[4px] mb-1.5 shadow-2xs">
                       <Sparkles className="w-2.5 h-2.5 text-emerald-700" />
                       <span>Peak</span>
                     </div>
@@ -164,27 +159,27 @@ export function ReferralTrendChart({ trends = [] }: ReferralTrendChartProps) {
 
                   {/* Value Above Bar */}
                   <span
-                    className={`text-xs font-mono font-bold mb-1.5 transition-all ${
+                    className={`text-xs font-mono tabular-nums font-bold mb-1.5 transition-all ${
                       isHovered
-                        ? "text-emerald-700 scale-110 font-extrabold"
+                        ? "text-[#185e48] font-extrabold"
                         : isPeak
                         ? "text-emerald-800 font-bold"
-                        : "text-slate-500"
+                        : "text-[#52635d]"
                     }`}
                   >
                     {item.reports}
                   </span>
 
-                  {/* Bar Outer Track & Gradient Fill */}
-                  <div className="w-full max-w-[56px] sm:max-w-[68px] lg:max-w-[80px] bg-slate-100/80 hover:bg-slate-100 rounded-t-2xl sm:rounded-t-3xl overflow-hidden h-full flex flex-col justify-end transition-colors shadow-2xs">
+                  {/* Bar Outer Track & Solid Emerald Fill */}
+                  <div className="w-full max-w-[56px] sm:max-w-[68px] lg:max-w-[80px] bg-slate-100/80 hover:bg-slate-100 rounded-t-[6px] overflow-hidden h-full flex flex-col justify-end transition-colors shadow-2xs">
                     <div
                       style={{ height: `${heightPercent}%` }}
-                      className={`w-full rounded-t-2xl sm:rounded-t-3xl transition-all duration-300 ease-out ${
+                      className={`w-full rounded-t-[6px] transition-all duration-300 ease-out ${
                         isHovered
-                          ? "bg-gradient-to-t from-emerald-600 via-emerald-500 to-teal-400 shadow-lg shadow-emerald-600/30 brightness-105"
+                          ? "bg-[#134e3b]"
                           : isPeak
-                          ? "bg-gradient-to-t from-emerald-600 via-emerald-500 to-teal-400 opacity-95"
-                          : "bg-gradient-to-t from-emerald-500 to-teal-400 opacity-80 group-hover:opacity-100"
+                          ? "bg-[#185e48]"
+                          : "bg-emerald-600/85 group-hover:bg-[#185e48]"
                       }`}
                     />
                   </div>
@@ -200,7 +195,7 @@ export function ReferralTrendChart({ trends = [] }: ReferralTrendChartProps) {
                     >
                       {item.short_month}
                     </span>
-                    <span className="text-[10px] text-slate-400 hidden sm:block font-mono">
+                    <span className="text-[11px] text-[#52635d] hidden sm:block font-mono tabular-nums">
                       {item.month.split(" ")[1] || ""}
                     </span>
                   </div>
@@ -212,47 +207,47 @@ export function ReferralTrendChart({ trends = [] }: ReferralTrendChartProps) {
 
         {/* Footer Metrics Summary Strip */}
         <div className="mt-8 pt-5 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="p-3 bg-slate-50/70 hover:bg-emerald-50/40 rounded-xl border border-slate-100 hover:border-emerald-200/80 transition-all duration-200">
-            <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="p-3 bg-slate-50/70 rounded-[6px] border border-[#e5e8e6]">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#52635d]">
               Total Tests
             </div>
-            <div className="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 font-mono">
+            <div className="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 font-mono tabular-nums">
               {totalReportsInPeriod.toLocaleString()}
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5">In current 6mo cycle</div>
+            <div className="text-[11px] text-[#52635d] mt-0.5">In current 6mo cycle</div>
           </div>
 
-          <div className="p-3 bg-slate-50/70 hover:bg-emerald-50/40 rounded-xl border border-slate-100 hover:border-emerald-200/80 transition-all duration-200">
-            <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="p-3 bg-slate-50/70 rounded-[6px] border border-[#e5e8e6]">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#52635d]">
               Monthly Average
             </div>
-            <div className="text-base sm:text-lg font-extrabold text-emerald-800 mt-0.5 font-mono">
+            <div className="text-base sm:text-lg font-extrabold text-[#185e48] mt-0.5 font-mono tabular-nums">
               ~{avgMonthly}
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5">Tests per month</div>
+            <div className="text-[11px] text-[#52635d] mt-0.5">Tests per month</div>
           </div>
 
-          <div className="p-3 bg-slate-50/70 hover:bg-emerald-50/40 rounded-xl border border-slate-100 hover:border-emerald-200/80 transition-all duration-200">
-            <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="p-3 bg-slate-50/70 rounded-[6px] border border-[#e5e8e6]">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#52635d]">
               Peak Month
             </div>
             <div className="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 truncate">
               {peakItem?.month || "—"}
             </div>
-            <div className="text-[10px] text-emerald-700 font-semibold mt-0.5">
+            <div className="text-[11px] text-[#185e48] font-semibold mt-0.5 tabular-nums">
               {maxVal} investigations
             </div>
           </div>
 
-          <div className="p-3 bg-slate-50/70 hover:bg-emerald-50/40 rounded-xl border border-slate-100 hover:border-emerald-200/80 transition-all duration-200">
-            <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="p-3 bg-slate-50/70 rounded-[6px] border border-[#e5e8e6]">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#52635d]">
               LIS Synchronization
             </div>
             <div className="text-base sm:text-lg font-extrabold text-teal-800 mt-0.5 flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
               <span>Real-Time</span>
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5">Auto-updates on verify</div>
+            <div className="text-[11px] text-[#52635d] mt-0.5">Auto-updates on verify</div>
           </div>
         </div>
       </CardContent>

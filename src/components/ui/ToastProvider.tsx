@@ -1,7 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { CheckCircle2, AlertCircle, AlertTriangle, Info, X } from "lucide-react";
+import CheckCircle2 from "@icons-d2/react/icons/check-circle-linear";
+import AlertCircle from "@icons-d2/react/icons/danger-circle-linear";
+import AlertTriangle from "@icons-d2/react/icons/danger-triangle-linear";
+import Info from "@icons-d2/react/icons/info-circle-linear";
+import X from "@icons-d2/react/icons/close-circle-linear";
 import { subscribeToasts, dismissToast, ToastItem } from "./toast";
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
